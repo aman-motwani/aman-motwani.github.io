@@ -1,11 +1,11 @@
 :root {
-  --bg: #020404;
+  --bg: #02020c;
   --fg: #c8f5d8;
   --accent: #75ffb0;
   --muted: #7d8590;
-  --panel: #06110d;
+  --panel: #060d14;
   --border: rgba(117, 255, 176, 0.18);
-  --shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+  --shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -16,28 +16,32 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: "JetBrains Mono", monospace;
-  background: radial-gradient(circle at top, rgba(0, 255, 170, 0.08), transparent 28%),
-              linear-gradient(180deg, #010404 0%, #020404 100%);
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(80, 20, 160, 0.14) 0%, transparent 48%),
+    radial-gradient(ellipse at 90% 90%, rgba(0, 70, 140, 0.12) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 180, 120, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 50% 0%, rgba(0, 255, 170, 0.06), transparent 32%),
+    linear-gradient(155deg, #03020f 0%, #020408 45%, #01060e 100%);
   color: var(--fg);
   overflow-x: hidden;
 }
 
-/* Animated grid background */
-.background-grid {
+/* Starfield canvas */
+#starfield {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  background-image:
-    linear-gradient(rgba(117, 255, 176, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(117, 255, 176, 0.05) 1px, transparent 1px);
-  background-size: 45px 45px;
-  animation: moveGrid 25s linear infinite;
-  z-index: -1;
+  z-index: 0;
+  pointer-events: none;
 }
 
-@keyframes moveGrid {
-  from { background-position: 0 0; }
-  to { background-position: 40px 40px; }
+/* All content above canvas */
+section,
+footer {
+  position: relative;
+  z-index: 1;
 }
 
 /* Hero */
@@ -49,11 +53,15 @@ body {
 
 .hero-terminal {
   width: min(900px, 100%);
-  background: var(--panel);
+  background: rgba(6, 14, 20, 0.82);
   border: 1px solid var(--border);
   border-radius: 18px;
-  box-shadow: var(--shadow);
+  box-shadow:
+    var(--shadow),
+    0 0 60px rgba(117, 255, 176, 0.04),
+    inset 0 1px 0 rgba(117, 255, 176, 0.06);
   overflow: hidden;
+  backdrop-filter: blur(6px);
 }
 
 .hero-header,
@@ -62,7 +70,7 @@ body {
   align-items: center;
   gap: 10px;
   padding: 12px 18px;
-  background: rgba(0, 0, 0, 0.16);
+  background: rgba(0, 0, 0, 0.22);
   border-bottom: 1px solid rgba(117, 255, 176, 0.12);
 }
 
@@ -77,19 +85,11 @@ body {
 }
 
 .dot.red,
-.terminal-dot.red {
-  background: #ff5f56;
-}
-
+.terminal-dot.red   { background: #ff5f56; box-shadow: 0 0 6px rgba(255, 95, 86, 0.5); }
 .dot.yellow,
-.terminal-dot.yellow {
-  background: #ffbd2e;
-}
-
+.terminal-dot.yellow { background: #ffbd2e; box-shadow: 0 0 6px rgba(255, 189, 46, 0.4); }
 .dot.green,
-.terminal-dot.green {
-  background: #27c93f;
-}
+.terminal-dot.green  { background: #27c93f; box-shadow: 0 0 6px rgba(39, 201, 63, 0.45); }
 
 .hero-title,
 .terminal-title {
@@ -131,26 +131,30 @@ body {
 .terminal {
   width: 100%;
   max-width: 900px;
-  background: #02110c;
+  background: rgba(2, 12, 10, 0.85);
   border: 1px solid rgba(117, 255, 176, 0.18);
   border-radius: 18px;
   padding: 0;
   min-height: 360px;
-  box-shadow: var(--shadow);
+  box-shadow:
+    var(--shadow),
+    0 0 60px rgba(117, 255, 176, 0.03),
+    inset 0 1px 0 rgba(117, 255, 176, 0.05);
   animation: fadeIn 0.9s ease;
+  backdrop-filter: blur(6px);
 }
 
-.terminal-output {
+#terminal-output {
   min-height: 220px;
-  max-height: 340px;
+  max-height: 440px;
   padding: 22px 20px 16px;
   overflow-y: auto;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   line-height: 1.72;
   color: #e4ffe8;
 }
 
-.terminal-output div {
+#terminal-output div {
   margin-bottom: 0.9rem;
 }
 
@@ -181,12 +185,12 @@ body {
 }
 
 #terminal-input::placeholder {
-  color: rgba(200, 245, 216, 0.55);
+  color: rgba(200, 245, 216, 0.45);
 }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Projects */
@@ -199,6 +203,7 @@ body {
 #projects h2 {
   color: var(--accent);
   margin-bottom: 18px;
+  text-shadow: 0 0 20px rgba(117, 255, 176, 0.3);
 }
 
 #project-list {
@@ -212,13 +217,15 @@ body {
   border: 1px solid rgba(117, 255, 176, 0.12);
   padding: 22px;
   border-radius: 14px;
-  background: #04120f;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: rgba(4, 14, 12, 0.75);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  backdrop-filter: blur(4px);
 }
 
 .project:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px rgba(0, 255, 176, 0.12);
+  box-shadow: 0 18px 40px rgba(0, 255, 176, 0.12), 0 0 30px rgba(117, 255, 176, 0.05);
+  border-color: rgba(117, 255, 176, 0.28);
 }
 
 .project h3 {
